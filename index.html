@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b16">
+<meta name="robots" content="noindex, nofollow">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AP">
+<title>AP · המרתון שלי</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="styles.css">
+<script src="d3.min.js"></script>
+<script src="dash-shim.js"></script>
+</head>
+<body>
+<div class="am">
+<nav class="nav" aria-label="ניווט"><span class="brand"><img src="icon-192.png" alt="" style="width:30px;height:30px;border-radius:9px;vertical-align:middle;margin-inline-end:6px;box-shadow:0 0 12px rgba(34,211,238,.5)">AP</span><a href="#hero">☀️ היום</a><a href="#g-journey">⛰️ המסע</a><a href="#g-body">🧍 הגוף</a><a href="#g-data">📊 נתונים</a><a href="#g-hist">📜 היסטוריה</a><a href="#g-plan">🗺️ תוכנית</a></nav>
+
+<section class="hero" id="hero">
+  <div class="top">
+    <div><div class="race">🏁 מרתון תל אביב</div><div class="date">שישי, 26 בפברואר 2027</div></div>
+    <div class="chips"><span class="chip">🎯 יעד 3:50</span><span class="chip">🔥 שאפתני 3:45</span><span class="chip">⏱️ 5:27 לק"מ</span></div>
+  </div>
+  <div class="count"><b data-draw="days">—</b><span>ימים למרוץ</span></div>
+  <div class="tstrip" data-draw="today"></div>
+  <div>
+    <div class="phases" data-draw="phases"></div>
+    <div class="phl"><span>בסיס</span><span>בנייה</span><span>שיא</span><span>טייפר</span><span>מרוץ</span></div>
+  </div>
+</section>
+
+<section id="this-week" class="card">
+  <h2>📅 השבוע שלך</h2>
+  <div class="week">
+    <div class="ring" data-draw="ring"></div>
+    <div class="days" data-draw="days7"></div>
+  </div>
+</section>
+
+<div class="grp" id="g-journey">⛰️ המסע</div>
+
+<section id="game" class="card">
+  <h2>⛰️ הטיפוס לפסגת המרתון</h2>
+  <p class="muted" style="margin:0 0 12px">כל שבוע הוא מחנה בדרך לפסגה. אתה מטפס לפי הק"מ שרצת בפועל, והעיגול המקווקו מראה איפה התוכנית אומרת שתהיה היום. לחץ על מחנה כדי לראות את השבוע.</p>
+  <div data-draw="climb"></div>
+</section>
+
+<section id="virtual" class="card">
+  <h2>🏅 תגים</h2>
+  <div class="badges" data-draw="badges"></div>
+</section>
+
+<div class="grp" id="g-body">🧍 הגוף</div>
+
+<section id="muscles" class="card">
+  <h2>🧍 הגוף שלך</h2>
+  <div class="mtabs">
+    <input type="radio" name="am-mv" id="am-mv1" checked><label for="am-mv1" class="btn">🔥 עייפות עכשיו</label>
+    <input type="radio" name="am-mv" id="am-mv2"><label for="am-mv2" class="btn">💪 מה כל אימון בונה</label>
+    <div class="mpane mp1">
+      <p class="muted" style="margin:0 0 12px">לפי הריצות של 4 הימים האחרונים ואימוני הכוח שסימנת.</p>
+      <div data-draw="fatigue"></div>
+    </div>
+    <div class="mpane mp2">
+      <div data-draw="body"></div>
+    </div>
+  </div>
+</section>
+
+<div class="grp" id="g-data">📊 נתונים</div>
+
+<section id="review" class="card">
+  <h2>🏆 הסקירה השבועית</h2>
+  <div class="sc" data-draw="score"></div>
+</section>
+
+<section id="grades-sec" class="card">
+  <h2>🎯 ציון לכל ריצה</h2>
+  <div data-draw="grades"></div>
+</section>
+
+<section id="readiness" class="card">
+  <h2>🔋 פירוט המוכנות</h2>
+  <div data-draw="readiness"></div>
+</section>
+
+<section id="pmc-sec" class="card">
+  <h2>📉 כושר, עייפות ורעננות</h2>
+  <div class="chart" data-draw="pmc" style="min-height:300px"></div>
+  <div class="legend"><span><span class="sw" style="background:#3b82f6"></span>כושר (42 יום)</span><span><span class="sw" style="background:#ec4899"></span>עייפות (7 ימים)</span><span><span class="sw" style="background:#facc15"></span>רעננות</span><span>קו מקווקו = תחזית לפי התוכנית</span></div>
+  <div class="minis" data-draw="pmcsum"></div>
+  <p class="muted" style="margin:12px 0 0;font-size:14px">המטרה: כושר בשיא בשבוע 7, ורעננות חיובית (‎+5 עד ‎+20) בבוקר המרוץ. הטייפר בתוכנית מביא אותך לשם.</p>
+</section>
+
+<section id="intensity" class="card">
+  <h2>🌡️ כמה קשה אתה רץ?</h2>
+  <div class="donuts" data-draw="donuts"></div>
+  <div class="callout" data-draw="icallout">—</div>
+</section>
+
+<section id="body">
+  <h2>📡 נתוני גרמין</h2>
+  <div class="tiles">
+    <div class="tile"><span class="ic">🫁</span><span class="n">VO2max</span><span class="v" data-draw="metric" data-key="vo2max">—</span></div>
+    <div class="tile"><span class="ic">🚀</span><span class="n">סף לקטט</span><span class="v"><span data-draw="metric" data-key="lt_pace">—</span><small>לק"מ</small></span><span class="pill">בדופק <span data-draw="metric" data-key="lt_hr">—</span></span></div>
+    <div class="tile"><span class="ic">🔮</span><span class="n">תחזית גרמין למרתון</span><span class="v" data-draw="metric" data-key="pred_m">—</span><span class="pill">היעד שלנו 3:50</span></div>
+  </div>
+</section>
+
+<div class="grp" id="g-hist">📜 היסטוריה</div>
+
+<section id="share" class="sharecard" data-draw="sharecard"></section>
+
+<section id="history" class="card">
+  <h2>📈 ק"מ לפי חודש</h2>
+  <div class="chart" data-draw="monthly" style="min-height:200px"></div>
+  <h2 style="margin-top:20px">📜 כל הריצות</h2>
+  <div class="rwrap" data-draw="runlist"></div>
+</section>
+
+<div class="grp" id="g-plan">🗺️ תוכנית</div>
+
+<section id="plan">
+  <h2>🗺️ התוכנית המלאה</h2>
+  <div class="legend" style="margin-bottom:12px"><span><span class="sw z-e"></span>קל</span><span><span class="sw z-m"></span>קצב מרתון</span><span><span class="sw z-t"></span>סף / אינטרוולים</span><span><span class="sw z-r"></span>התאוששות</span><span><span class="sw z-race"></span>מרוץ</span></div>
+  <div data-draw="plan"></div>
+</section>
+
+<section id="zones">
+  <h2>🎨 אזורי הקצב שלך</h2>
+  <div class="zones">
+    <div class="zone z-e"><b>קל 🟢</b><div class="pace">5:55–6:20</div><span>דופק עד 145 · 80% מהקילומטרים</span></div>
+    <div class="zone z-m"><b>קצב מרתון 🟠</b><div class="pace">5:20–5:27</div><span>דופק 150–158</span></div>
+    <div class="zone z-t"><b>סף ואינטרוולים 🔴</b><div class="pace">4:15–4:40</div><span>דופק 165–176</span></div>
+  </div>
+</section>
+
+<details class="how card" id="how"><summary><b>איך נקבע היעד?</b></summary>
+<p>גרמין חוזה 3:40 לפי ה-VO2max, אבל הנפח שלך היום הוא 20–30 ק"מ בשבוע וריצות מעל 21 ק"מ עוד מעמיסות. לכן היעד 3:50, ואם ריצת החזרה הגנרלית בשבוע 9 (18 ק"מ בקצב מרתון) תעבור בנוחות, ננסה 3:45.</p>
+</details>
+<div class="foot">AP · מתעדכן כל יום ראשון מנתוני גרמין</div>
+</div>
+<script src="app.js"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
