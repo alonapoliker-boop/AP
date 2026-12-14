@@ -226,3 +226,17 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .am .strrow i{width:26px;height:26px;border-radius:8px;background:rgba(148,163,184,.2);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:14px}
 .am .strrow i.on{background:#a855f7;box-shadow:0 0 12px -2px #a855f7}
 .am .clink{align-self:center}
+.am .wsh{display:grid;grid-template-columns:44px 1fr 44px;gap:10px;align-items:center}
+.am .wsh .btn{padding:8px 0;font-size:18px}
+.am .wsh .btn:disabled{opacity:.3}
+.am .wst{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.am .wst b{font-size:22px;font-weight:700}
+.am .wst span{font-size:13px;color:var(--color-fg-muted);font-weight:600}
+.am .wsn{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 10px}
+.am .wsc{background:rgba(2,6,23,.45);border-radius:16px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.am .wsc b{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;color:#67e8f9;text-shadow:0 0 14px currentColor}
+.am .wsc span{font-size:12px;color:var(--color-fg-muted);font-weight:600}
+.am #wsum .wlist{margin-top:14px}
+.am .wl.miss{border:1px solid rgba(239,68,68,.5);background:rgba(239,68,68,.08)}
+.am .wl.extra{border:1px dashed rgba(148,163,184,.35)}
+.am .wsv{margin-top:12px;border-radius:14px;padding:12px 14px;font-weight:700;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.3)}
