@@ -1,6 +1,6 @@
 // Minimal stand-in for the Claude Data dashboard runtime, so the page runs as a normal website.
 (function () {
-  const sources = {runs: 'data/runs.csv', metrics: 'data/metrics.csv', plan: 'data/plan.csv'};
+  const sources = {runs: 'data/runs.csv', metrics: 'data/metrics.csv', plan: 'data/plan.csv', strength: 'data/strength.csv'};
   const raw = {}, calcs = {}, draws = {}, memo = {}, made = new Map();
   let ready = false;
   const dash = {

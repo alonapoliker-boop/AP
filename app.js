@@ -490,7 +490,7 @@ dash.draw('fatigue', {
     const head = document.createElement('div'); head.className = 'btitle';
     const list = document.createElement('div'); list.className = 'flist';
     const log = document.createElement('div'); log.className = 'wchips';
-    const lt = document.createElement('div'); lt.className = 'muted'; lt.style.fontSize = '14px'; lt.textContent = 'אימוני הכוח לא נרשמים בגרמין. סמן כאן כשעשית אחד היום (נשמר בטלפון הזה בלבד):';
+    const lt = document.createElement('div'); lt.className = 'muted'; lt.style.fontSize = '14px'; lt.textContent = 'אימוני כוח מגרמין נספרים אוטומטית (כגוף מלא). כדי לדייק, סמן אם היום היה רגליים או עליון (נשמר בטלפון הזה בלבד):';
     [['legs', '🦵 עשיתי רגליים'], ['upper', '🏋️ עשיתי עליון + ליבה']].forEach(([k, t]) => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = t;
       b.onclick = () => { const v = AMX.getStr(); const today = AM.today(); const i = v.findIndex(x => x.date === today && x.k === k); if (i >= 0) v.splice(i, 1); else v.push({date: today, k}); AMX.setStr(v.filter(x => (Date.now() - AM.dt(x.date)) < 7 * 864e5)); paint(); };
       b.dataset.k = k; log.append(b); });
@@ -505,6 +505,7 @@ dash.draw('fatigue', {
       runs.forEach(r => { const ageH = (now - (AM.dt(r.date).getTime() + 18 * 36e5)) / 36e5; if (ageH < 0 || ageH > 96) return; addW(AMX.kind(r), (+r.km / 10) * (+r.avg_hr > 160 ? 1.4 : +r.avg_hr > 150 ? 1.15 : 1), ageH); });
       const strs = AMX.getStr();
       strs.forEach(s => { const ageH = (now - (AM.dt(s.date).getTime() + 12 * 36e5)) / 36e5; if (ageH < -12 || ageH > 96) return; addW(s.k, 1.3, Math.max(0, ageH)); });
+      const gs = dash.data('strength'); (gs.status === 'ok' && gs.data ? gs.data : []).forEach(s => { if (strs.some(x => x.date === s.date)) return; const ageH = (now - (AM.dt(s.date).getTime() + 12 * 36e5)) / 36e5; if (ageH < -12 || ageH > 96) return; const L = Math.max(0.6, Math.min(1.4, +s.minutes / 40)); addW('legs', L * 0.7, Math.max(0, ageH)); addW('upper', L * 0.7, Math.max(0, ageH)); });
       const lvl = v => v >= 3 ? 3 : v >= 1.6 ? 2 : v >= 0.6 ? 1 : 0;
       shapes.forEach(s => { const L = lvl(f[s.dataset.m] || 0); s.style.fill = AMX.fresh[L]; s.style.filter = L ? 'drop-shadow(0 0 6px ' + AMX.fresh[L] + ')' : ''; });
       [...log.children].forEach(b => b.classList.toggle('on', strs.some(x => x.date === AM.today() && x.k === b.dataset.k)));

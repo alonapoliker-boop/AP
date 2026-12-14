@@ -19,7 +19,7 @@
 </head>
 <body>
 <div class="am">
-<nav class="nav" aria-label="ניווט"><span class="brand"><img src="icon-192.png" alt="" style="width:30px;height:30px;border-radius:9px;vertical-align:middle;margin-inline-end:6px;box-shadow:0 0 12px rgba(34,211,238,.5)">AP</span><a href="#hero">☀️ היום</a><a href="#g-journey">⛰️ המסע</a><a href="#g-body">🧍 הגוף</a><a href="#g-data">📊 נתונים</a><a href="#g-hist">📜 היסטוריה</a><a href="#g-plan">🗺️ תוכנית</a></nav>
+<nav class="nav" aria-label="ניווט"><span class="brand"><img src="icon-192.png" alt="" style="width:30px;height:30px;border-radius:9px;vertical-align:middle;margin-inline-end:6px;box-shadow:0 0 12px rgba(34,211,238,.5)">AP</span><a href="#hero">☀️ היום</a><a href="#coach">📋 האימון שלי</a><a href="#g-plan">🗺️ תוכנית</a><a href="#g-journey">⛰️ המסע</a><a href="#g-body">🧍 הגוף</a><a href="#g-data">📊 נתונים</a><a href="#g-hist">📜 היסטוריה</a></nav>
 
 <section class="hero" id="hero">
   <div class="top">
@@ -34,14 +34,28 @@
   </div>
 </section>
 
-<section id="this-week" class="card">
-  <h2>📅 השבוע שלך</h2>
-  <div class="week">
-    <div class="ring" data-draw="ring"></div>
-    <div class="days" data-draw="days7"></div>
+<section id="coach" class="coach" data-draw="coach"></section>
+
+<div class="grp" id="g-plan">🗺️ תוכנית</div>
+
+<section id="plan">
+  <h2>🗺️ התוכנית המלאה</h2>
+  <div class="legend" style="margin-bottom:12px"><span><span class="sw z-e"></span>קל</span><span><span class="sw z-m"></span>קצב מרתון</span><span><span class="sw z-t"></span>סף / אינטרוולים</span><span><span class="sw z-r"></span>התאוששות</span><span><span class="sw z-race"></span>מרוץ</span></div>
+  <div data-draw="plan"></div>
+</section>
+
+<section id="zones">
+  <h2>🎨 אזורי הקצב שלך</h2>
+  <div class="zones">
+    <div class="zone z-e"><b>קל 🟢</b><div class="pace">5:55–6:20</div><span>דופק עד 145 · 80% מהקילומטרים</span></div>
+    <div class="zone z-m"><b>קצב מרתון 🟠</b><div class="pace">5:20–5:27</div><span>דופק 150–158</span></div>
+    <div class="zone z-t"><b>סף ואינטרוולים 🔴</b><div class="pace">4:15–4:40</div><span>דופק 165–176</span></div>
   </div>
 </section>
 
+<details class="how card" id="how"><summary><b>איך נקבע היעד?</b></summary>
+<p>גרמין חוזה 3:40 לפי ה-VO2max, אבל הנפח שלך היום הוא 20–30 ק"מ בשבוע וריצות מעל 21 ק"מ עוד מעמיסות. לכן היעד 3:50, ואם ריצת החזרה הגנרלית בשבוע 9 (18 ק"מ בקצב מרתון) תעבור בנוחות, ננסה 3:45.</p>
+</details>
 <div class="grp" id="g-journey">⛰️ המסע</div>
 
 <section id="game" class="card">
@@ -63,7 +77,7 @@
     <input type="radio" name="am-mv" id="am-mv1" checked><label for="am-mv1" class="btn">🔥 עייפות עכשיו</label>
     <input type="radio" name="am-mv" id="am-mv2"><label for="am-mv2" class="btn">💪 מה כל אימון בונה</label>
     <div class="mpane mp1">
-      <p class="muted" style="margin:0 0 12px">לפי הריצות של 4 הימים האחרונים ואימוני הכוח שסימנת.</p>
+      <p class="muted" style="margin:0 0 12px">לפי הריצות של 4 הימים האחרונים ואימוני הכוח (מגרמין או שסימנת).</p>
       <div data-draw="fatigue"></div>
     </div>
     <div class="mpane mp2">
@@ -123,29 +137,10 @@
   <div class="rwrap" data-draw="runlist"></div>
 </section>
 
-<div class="grp" id="g-plan">🗺️ תוכנית</div>
-
-<section id="plan">
-  <h2>🗺️ התוכנית המלאה</h2>
-  <div class="legend" style="margin-bottom:12px"><span><span class="sw z-e"></span>קל</span><span><span class="sw z-m"></span>קצב מרתון</span><span><span class="sw z-t"></span>סף / אינטרוולים</span><span><span class="sw z-r"></span>התאוששות</span><span><span class="sw z-race"></span>מרוץ</span></div>
-  <div data-draw="plan"></div>
-</section>
-
-<section id="zones">
-  <h2>🎨 אזורי הקצב שלך</h2>
-  <div class="zones">
-    <div class="zone z-e"><b>קל 🟢</b><div class="pace">5:55–6:20</div><span>דופק עד 145 · 80% מהקילומטרים</span></div>
-    <div class="zone z-m"><b>קצב מרתון 🟠</b><div class="pace">5:20–5:27</div><span>דופק 150–158</span></div>
-    <div class="zone z-t"><b>סף ואינטרוולים 🔴</b><div class="pace">4:15–4:40</div><span>דופק 165–176</span></div>
-  </div>
-</section>
-
-<details class="how card" id="how"><summary><b>איך נקבע היעד?</b></summary>
-<p>גרמין חוזה 3:40 לפי ה-VO2max, אבל הנפח שלך היום הוא 20–30 ק"מ בשבוע וריצות מעל 21 ק"מ עוד מעמיסות. לכן היעד 3:50, ואם ריצת החזרה הגנרלית בשבוע 9 (18 ק"מ בקצב מרתון) תעבור בנוחות, ננסה 3:45.</p>
-</details>
 <div class="foot">AP · מתעדכן כל יום ראשון מנתוני גרמין</div>
 </div>
 <script src="app.js"></script>
+<script src="coach.js"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
